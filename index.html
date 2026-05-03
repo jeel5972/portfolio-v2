@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio V2</title>
+  <!-- React and ReactDOM -->
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+  <!-- Babel for standalone JSX compilation -->
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    body { margin: 0; padding: 0; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- The component code -->
+  <script type="text/babel">
+    const { useState, useEffect, useRef } = React;
+
+    const skills = [
+      { name: "Java", level: 85, category: "languages" },
+      { name: "Python", level: 78, category: "languages" },
+      { name: "C / C++", level: 75, category: "languages" },
+      { name: "PHP", level: 80, category: "web" },
+      { name: "HTML/CSS", level: 90, category: "web" },
+      { name: "JavaScript", level: 78, category: "web" },
+      { name: "Android Dev", level: 72, category: "mobile" },
+      { name: "MySQL/DBMS", level: 82, category: "data" },
+      { name: "React / Node.js", level: 75, category: "web" },
+      { name: "DSA", level: 78, category: "languages" },
+    ];
+
+    const projects = [
+      {
+        title: "InventoTrack",
+        desc: "Modern inventory management system with real-time tracking, smart analytics, and predictive restocking capabilities.",
+        tags: ["React", "Node.js", "MongoDB", "JavaScript"],
+        icon: "📦",
+        color: "#185fa5",
+        bg: "#e6f1fb",
+        github: "https://github.com/JeelRJ/InventoTrack",
+        featured: true,
+      },
+      {
+        title: "Medical Imaging — Pneumonia Detection",
+        desc: "CNN-based model to detect pneumonia from chest X-ray images — a data science project using Python and deep learning.",
+        tags: ["Python", "CNN", "TensorFlow", "ML"],
+        icon: "🫁",
+        color: "#993c1d",
+        bg: "#faece7",
+        github: "https://github.com/JeelRJ/medical_imaging_analysis-phenumonia-detection",
+        featured: true,
+      },
+      {
+        title: "Medicine Recommendation System",
+        desc: "Symptom-based health recommendation engine that suggests medicine and treatment plans via a web interface.",
+        tags: ["JavaScript", "Node.js", "API", "Healthcare"],
+        icon: "💊",
+        color: "#0f6e56",
+        bg: "#e1f5ee",
+        github: "https://github.com/JeelRJ/medicine-recommendation-system",
+      },
+      {
+        title: "Gamified Learning Platform",
+        desc: "Interactive e-learning platform with points, badges, and leaderboards to boost student engagement and retention.",
+        tags: ["React", "JavaScript", "Gamification", "EdTech"],
+        icon: "🎮",
+        color: "#3b6d11",
+        bg: "#eaf3de",
+        github: "https://github.com/JeelRJ/gamified-learning-platform",
+      },
+      {
+        title: "E-Commerce Website",
+        desc: "Full-stack e-commerce platform built with PHP — dynamic product listings, cart system, and order management.",
+        tags: ["PHP", "MySQL", "HTML/CSS"],
+        icon: "🛒",
+        color: "#185fa5",
+        bg: "#e6f1fb",
+      },
+      {
+        title: "Pharmacy Shop Management System",
+        desc: "GUI-based desktop application for managing pharmacy inventory, billing, and customer records using Java Swing.",
+        tags: ["Java", "GUI", "DBMS"],
+        icon: "🏥",
+        color: "#993c1d",
+        bg: "#faece7",
+      },
+      {
+        title: "Two-Way Chat Application",
+        desc: "Real-time bidirectional chat application with GUI built on Advanced Java networking using Socket programming.",
+        tags: ["Advanced Java", "Sockets", "Networking"],
+        icon: "💬",
+        color: "#3b6d11",
+        bg: "#eaf3de",
+      },
+      {
+        title: "Ultrasonic Range Detection System",
+        desc: "Motion and range detection using ultrasonic sensors — hardware-software integration with real-time proximity alerts.",
+        tags: ["Embedded", "Sensors", "C", "Hardware"],
+        icon: "📡",
+        color: "#0f6e56",
+        bg: "#e1f5ee",
+      },
+    ];
+
+    const certifications = [
+      { title: "Network Engineer", org: "NSIC Certified", icon: "🌐" },
+      { title: "Web Developer", org: "Digieagle Inc Certified", icon: "🖥️" },
+    ];
+
+    function Portfolio() {
+      const [activeSection, setActiveSection] = useState("home");
+      const [menuOpen, setMenuOpen] = useState(false);
+      const [animatedSkills, setAnimatedSkills] = useState(false);
+      const skillsRef = useRef(null);
+
+      const sections = ["home", "about", "skills", "projects", "contact"];
+
+      useEffect(() => {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                setActiveSection(e.target.id);
+                if (e.target.id === "skills") setAnimatedSkills(true);
+              }
+            });
+          },
+          { threshold: 0.4 }
+        );
+        sections.forEach((s) => {
+          const el = document.getElementById(s);
+          if (el) observer.observe(el);
+        });
+        return () => observer.disconnect();
+      }, []);
+
+      const scrollTo = (id) => {
+        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+        setMenuOpen(false);
+      };
+
+      return (
+        <div style={{ fontFamily: "'Syne', sans-serif", background: "#0a0a0f", color: "#e8e6f0", minHeight: "100vh", overflowX: "hidden" }}>
+          <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+
+          <style>{`
+            * { box-sizing: border-box; margin: 0; padding: 0; }
+            ::selection { background: #7f77dd44; }
+            html { scroll-behavior: smooth; }
+            ::-webkit-scrollbar { width: 4px; }
+            ::-webkit-scrollbar-track { background: #0a0a0f; }
+            ::-webkit-scrollbar-thumb { background: #534ab7; border-radius: 2px; }
+            @keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+            @keyframes float { 0%,100% { transform:translateY(0px); } 50% { transform:translateY(-10px); } }
+            @keyframes pulse { 0%,100% { opacity:0.6; } 50% { opacity:1; } }
+            @keyframes spin { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
+            @keyframes barFill { from { width: 0%; } to { width: var(--target); } }
+            .fade-up { animation: fadeUp 0.7s ease forwards; }
+            .float { animation: float 4s ease-in-out infinite; }
+            .nav-link { cursor:pointer; font-size:13px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; padding:6px 14px; border-radius:20px; transition: all 0.25s; color:#a09db8; }
+            .nav-link:hover, .nav-link.active { color:#fff; background:#1e1b2e; }
+            .btn-primary { background: linear-gradient(135deg, #534ab7, #7f77dd); color:#fff; border:none; padding:12px 28px; border-radius:8px; font-family:'Syne',sans-serif; font-weight:700; font-size:14px; cursor:pointer; transition: transform 0.2s, box-shadow 0.2s; letter-spacing:0.04em; }
+            .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 24px #534ab755; }
+            .btn-outline { background: transparent; color:#7f77dd; border:1.5px solid #534ab7; padding:11px 24px; border-radius:8px; font-family:'Syne',sans-serif; font-weight:700; font-size:14px; cursor:pointer; transition: all 0.2s; letter-spacing:0.04em; }
+            .btn-outline:hover { background:#1e1b2e; }
+            .tag { display:inline-block; padding:3px 10px; border-radius:4px; font-size:11px; font-weight:600; letter-spacing:0.06em; font-family:'DM Mono', monospace; }
+            .section-title { font-size:clamp(32px,5vw,52px); font-weight:800; letter-spacing:-0.03em; line-height:1; }
+            .card { background:#111118; border:1px solid #1e1b2e; border-radius:16px; transition: border-color 0.3s, transform 0.3s; }
+            .card:hover { border-color:#534ab7; transform:translateY(-4px); }
+            .skill-bar { height:4px; background:#1e1b2e; border-radius:2px; overflow:hidden; }
+            .skill-fill { height:100%; background: linear-gradient(90deg, #534ab7, #7f77dd); border-radius:2px; animation: barFill 1s ease forwards; }
+            @media (max-width:640px) { .hero-btns { flex-direction:column; } .projects-grid { grid-template-columns:1fr !important; } }
+          `}</style>
+
+          {/* NAV */}
+          <nav style={{ position: "fixed", top: 0, left: 0, right: 0, zIndex: 100, padding: "16px 24px", display: "flex", alignItems: "center", justifyContent: "space-between", background: "#0a0a0fcc", backdropFilter: "blur(16px)", borderBottom: "1px solid #1e1b2e" }}>
+            <div style={{ fontFamily: "'Syne', sans-serif", fontWeight: 800, fontSize: 16, color: "#e8e6f0", letterSpacing: "0.01em" }}>
+              Jeel Raninga
+            </div>
+            <div style={{ display: "flex", gap: 4 }}>
+              {sections.map((s) => (
+                <button key={s} className={`nav-link${activeSection === s ? " active" : ""}`} onClick={() => scrollTo(s)} style={{ background: "none", border: "none" }}>
+                  {s}
+                </button>
+              ))}
+            </div>
+            <a href="https://github.com/JeelRJ" target="_blank" rel="noreferrer" style={{ fontFamily: "'DM Mono',monospace", fontSize: 12, color: "#534ab7", textDecoration: "none", border: "1px solid #1e1b2e", padding: "6px 12px", borderRadius: 6, transition: "all 0.2s" }}>
+              GitHub ↗
+            </a>
+          </nav>
+
+          {/* HERO */}
+          <section id="home" style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", padding: "120px 24px 60px", position: "relative", overflow: "hidden" }}>
+            {/* BG decoration */}
+            <div style={{ position: "absolute", top: "15%", right: "8%", width: 320, height: 320, borderRadius: "50%", background: "radial-gradient(circle, #534ab722, transparent 70%)", pointerEvents: "none" }} />
+            <div style={{ position: "absolute", bottom: "20%", left: "5%", width: 200, height: 200, borderRadius: "50%", background: "radial-gradient(circle, #1d9e7520, transparent 70%)", pointerEvents: "none" }} />
+            <div style={{ position: "absolute", top: "40%", left: "50%", width: 1, height: 200, background: "linear-gradient(to bottom, transparent, #534ab733, transparent)", pointerEvents: "none" }} />
+
+            <div style={{ maxWidth: 780, width: "100%", textAlign: "center", animation: "fadeUp 0.8s ease forwards" }}>
+              <div style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "#1e1b2e", border: "1px solid #534ab744", borderRadius: 20, padding: "6px 16px", marginBottom: 32, fontFamily: "'DM Mono',monospace", fontSize: 12, color: "#7f77dd" }}>
+                <span style={{ width: 6, height: 6, borderRadius: "50%", background: "#1d9e75", animation: "pulse 2s infinite", display: "inline-block" }} />
+                Open to opportunities · B.Tech Computer Engineering
+              </div>
+
+              <h1 style={{ fontFamily: "'Syne',sans-serif", fontSize: "clamp(44px,9vw,88px)", fontWeight: 800, letterSpacing: "-0.04em", lineHeight: 0.95, marginBottom: 24 }}>
+                <span style={{ display: "block", color: "#e8e6f0" }}>Jeel</span>
+                <span style={{ display: "block", background: "linear-gradient(135deg, #7f77dd, #5dcaa5)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Raninga</span>
+              </h1>
+
+              <p style={{ fontSize: "clamp(15px,2vw,18px)", color: "#a09db8", lineHeight: 1.7, marginBottom: 40, maxWidth: 560, margin: "0 auto 40px", fontFamily: "'Syne',sans-serif", fontWeight: 400 }}>
+                Computer Engineer & Full-Stack Developer. Building projects across web, mobile, and systems — always learning, always shipping.
+              </p>
+
+              <div className="hero-btns" style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
+                <button className="btn-primary" onClick={() => scrollTo("projects")}>View Projects →</button>
+                <button className="btn-outline" onClick={() => scrollTo("contact")}>Get In Touch</button>
+              </div>
+
+              {/* Stats row */}
+              <div style={{ display: "flex", gap: 24, justifyContent: "center", marginTop: 64, flexWrap: "wrap" }}>
+                {[["8+", "Projects Built"], ["2", "Certifications"], ["10+", "Technologies"], ["B.Tech", "In Progress"]].map(([n, l]) => (
+                  <div key={l} style={{ textAlign: "center" }}>
+                    <div style={{ fontFamily: "'DM Mono',monospace", fontSize: 22, fontWeight: 500, color: "#7f77dd" }}>{n}</div>
+                    <div style={{ fontSize: 11, color: "#5a5875", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", marginTop: 2 }}>{l}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* ABOUT */}
+          <section id="about" style={{ padding: "100px 24px", maxWidth: 1000, margin: "0 auto" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 60, alignItems: "center" }}>
+              <div>
+                <div style={{ fontFamily: "'DM Mono',monospace", fontSize: 11, color: "#534ab7", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 12 }}>// about me</div>
+                <h2 className="section-title" style={{ marginBottom: 24, color: "#e8e6f0" }}>Engineer.<br /><span style={{ color: "#534ab7" }}>Problem Solver.</span></h2>
+                <p style={{ color: "#a09db8", lineHeight: 1.8, fontSize: 15, marginBottom: 16 }}>
+                  I'm Jeel Raninga, a B.Tech Computer Engineering student at Birla Vishwakarma Mahavidhyalaya (BVM), Anand, Gujarat. With a background in Diploma Computer Engineering from A.V. Parekh Technical Institute, Rajkot.
+                </p>
+                <p style={{ color: "#a09db8", lineHeight: 1.8, fontSize: 15, marginBottom: 28 }}>
+                  I love turning ideas into real software — from full-stack web applications to GUI desktop tools and networked systems. I'm eager to contribute to a professional team and grow through real-world challenges.
+                </p>
+                <div style={{ display: "flex", gap: 12 }}>
+                  {certifications.map((c) => (
+                    <div key={c.title} style={{ background: "#111118", border: "1px solid #1e1b2e", borderRadius: 10, padding: "12px 16px", flex: 1 }}>
+                      <div style={{ fontSize: 20, marginBottom: 4 }}>{c.icon}</div>
+                      <div style={{ fontSize: 12, fontWeight: 700, color: "#e8e6f0" }}>{c.title}</div>
+                      <div style={{ fontFamily: "'DM Mono',monospace", fontSize: 10, color: "#534ab7", marginTop: 2 }}>{c.org}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+                {[
+                  { label: "Current", value: "B.Tech CE", sub: "BVM, Anand" },
+                  { label: "Previous", value: "Diploma CE", sub: "AVPTI, Rajkot" },
+                  { label: "Schooling", value: "MT School", sub: "Jamjodhpur" },
+                  { label: "Status", value: "Available", sub: "For internship" },
+                ].map((item) => (
+                  <div key={item.label} style={{ background: "#111118", border: "1px solid #1e1b2e", borderRadius: 12, padding: "20px 16px" }}>
+                    <div style={{ fontFamily: "'DM Mono',monospace", fontSize: 10, color: "#5a5875", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 6 }}>{item.label}</div>
+                    <div style={{ fontWeight: 700, fontSize: 16, color: "#e8e6f0" }}>{item.value}</div>
+                    <div style={{ fontSize: 12, color: "#7f77dd", marginTop: 2 }}>{item.sub}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* SKILLS */}
+          <section id="skills" ref={skillsRef} style={{ padding: "100px 24px", background: "#0d0d15" }}>
+            <div style={{ maxWidth: 1000, margin: "0 auto" }}>
+              <div style={{ textAlign: "center", marginBottom: 60 }}>
+                <div style={{ fontFamily: "'DM Mono',monospace", fontSize: 11, color: "#534ab7", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 12 }}>// technical skills</div>
+                <h2 className="section-title" style={{ color: "#e8e6f0" }}>What I work with</h2>
+              </div>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 16 }}>
+                {skills.map((skill, i) => (
+                  <div key={skill.name} style={{ padding: "16px 20px", background: "#111118", borderRadius: 12, border: "1px solid #1e1b2e", animationDelay: `${i * 60}ms` }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
+                      <span style={{ fontWeight: 700, fontSize: 14, color: "#e8e6f0" }}>{skill.name}</span>
+                      <span style={{ fontFamily: "'DM Mono',monospace", fontSize: 12, color: "#534ab7" }}>{skill.level}%</span>
+                    </div>
+                    <div className="skill-bar">
+                      <div className="skill-fill" style={{ "--target": `${animatedSkills ? skill.level : 0}%`, width: animatedSkills ? `${skill.level}%` : "0%" }} />
+                    </div>
+                  </div>
+                ))}
+              </div>
+              {/* Tech cloud */}
+              <div style={{ marginTop: 48, display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "center" }}>
+                {["Java", "Python", "C++", "C", "PHP", "JavaScript", "HTML", "CSS", "React", "Node.js", "Android", "DBMS", "MySQL", "DSA", "Networking", "Git", "Socket Programming"].map((t) => (
+                  <span key={t} className="tag" style={{ background: "#1e1b2e", color: "#7f77dd", border: "1px solid #534ab733", fontSize: 12, padding: "5px 12px" }}>{t}</span>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* PROJECTS */}
+          <section id="projects" style={{ padding: "100px 24px", maxWidth: 1000, margin: "0 auto" }}>
+            <div style={{ textAlign: "center", marginBottom: 60 }}>
+              <div style={{ fontFamily: "'DM Mono',monospace", fontSize: 11, color: "#534ab7", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 12 }}>// projects</div>
+              <h2 className="section-title" style={{ color: "#e8e6f0" }}>Things I've built</h2>
+            </div>
+            <div className="projects-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: 20 }}>
+              {projects.map((p, i) => (
+                <div key={p.title} className="card" style={{ padding: "28px 24px", position: "relative" }}>
+                  {p.featured && (
+                    <div style={{ position: "absolute", top: 16, right: 16, background: "linear-gradient(135deg,#534ab7,#7f77dd)", borderRadius: 20, padding: "2px 10px", fontSize: 9, fontWeight: 700, color: "#fff", letterSpacing: 1, fontFamily: "'DM Mono',monospace" }}>FEATURED</div>
+                  )}
+                  <div style={{ display: "flex", alignItems: "flex-start", gap: 16, marginBottom: 16 }}>
+                    <div style={{ width: 44, height: 44, borderRadius: 10, background: p.bg + "22", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22, flexShrink: 0, border: `1px solid ${p.color}33` }}>
+                      {p.icon}
+                    </div>
+                    <h3 style={{ fontWeight: 700, fontSize: 15, color: "#e8e6f0", lineHeight: 1.3, paddingRight: p.featured ? 60 : 0 }}>{p.title}</h3>
+                  </div>
+                  <p style={{ color: "#7a778e", fontSize: 13.5, lineHeight: 1.7, marginBottom: 16 }}>{p.desc}</p>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: p.github ? 16 : 0 }}>
+                    {p.tags.map((t) => (
+                      <span key={t} className="tag" style={{ background: p.bg + "18", color: p.color, border: `1px solid ${p.color}33` }}>{t}</span>
+                    ))}
+                  </div>
+                  {p.github && (
+                    <a href={p.github} target="_blank" rel="noreferrer" style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12, color: "#7f77dd", fontFamily: "'DM Mono',monospace", textDecoration: "none", fontWeight: 500 }}>
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                      View on GitHub ↗
+                    </a>
+                  )}
+                </div>
+              ))}
+            </div>
+            <div style={{ textAlign: "center", marginTop: 40 }}>
+              <a href="https://github.com/JeelRJ?tab=repositories" target="_blank" rel="noreferrer" style={{ textDecoration: "none" }}>
+                <button className="btn-outline">View All on GitHub ↗</button>
+              </a>
+            </div>
+          </section>
+
+          {/* CONTACT */}
+          <section id="contact" style={{ padding: "100px 24px", background: "#0d0d15" }}>
+            <div style={{ maxWidth: 640, margin: "0 auto", textAlign: "center" }}>
+              <div style={{ fontFamily: "'DM Mono',monospace", fontSize: 11, color: "#534ab7", letterSpacing: "0.12em", textTransform: "uppercase", marginBottom: 12 }}>// contact</div>
+              <h2 className="section-title" style={{ marginBottom: 20, color: "#e8e6f0" }}>Let's connect</h2>
+              <p style={{ color: "#a09db8", fontSize: 15, lineHeight: 1.8, marginBottom: 48 }}>
+                I'm actively looking for internship and placement opportunities. Whether it's a project, collaboration, or just a chat about tech — my inbox is always open.
+              </p>
+              <div style={{ display: "flex", flexDirection: "column", gap: 12, alignItems: "stretch", maxWidth: 420, margin: "0 auto" }}>
+                <a href="mailto:jeelraninga@gmail.com" style={{ textDecoration: "none" }}>
+                  <div style={{ background: "#111118", border: "1px solid #1e1b2e", borderRadius: 12, padding: "16px 20px", display: "flex", alignItems: "center", gap: 12, cursor: "pointer", transition: "border-color 0.3s", textAlign: "left" }}>
+                    <span style={{ fontSize: 20 }}>✉️</span>
+                    <div>
+                      <div style={{ fontSize: 11, color: "#5a5875", fontFamily: "'DM Mono',monospace", letterSpacing: "0.1em", textTransform: "uppercase" }}>Email</div>
+                      <div style={{ fontWeight: 600, color: "#7f77dd", fontSize: 14 }}>jeelraninga@gmail.com</div>
+                    </div>
+                  </div>
+                </a>
+                <a href="tel:+918780045090" style={{ textDecoration: "none" }}>
+                  <div style={{ background: "#111118", border: "1px solid #1e1b2e", borderRadius: 12, padding: "16px 20px", display: "flex", alignItems: "center", gap: 12 }}>
+                    <span style={{ fontSize: 20 }}>📞</span>
+                    <div>
+                      <div style={{ fontSize: 11, color: "#5a5875", fontFamily: "'DM Mono',monospace", letterSpacing: "0.1em", textTransform: "uppercase" }}>Phone</div>
+                      <div style={{ fontWeight: 600, color: "#7f77dd", fontSize: 14 }}>+91 87800 45090</div>
+                    </div>
+                  </div>
+                </a>
+                <a href="https://linkedin.com/in/jeel-raninga-372316285" target="_blank" rel="noreferrer" style={{ textDecoration: "none" }}>
+                  <div style={{ background: "#111118", border: "1px solid #1e1b2e", borderRadius: 12, padding: "16px 20px", display: "flex", alignItems: "center", gap: 12 }}>
+                    <span style={{ fontSize: 20 }}>💼</span>
+                    <div>
+                      <div style={{ fontSize: 11, color: "#5a5875", fontFamily: "'DM Mono',monospace", letterSpacing: "0.1em", textTransform: "uppercase" }}>LinkedIn</div>
+                      <div style={{ fontWeight: 600, color: "#5dcaa5", fontSize: 14 }}>Jeel Raninga ↗</div>
+                    </div>
+                  </div>
+                </a>
+                <a href="https://github.com/JeelRJ" target="_blank" rel="noreferrer" style={{ textDecoration: "none" }}>
+                  <div style={{ background: "#111118", border: "1px solid #1e1b2e", borderRadius: 12, padding: "16px 20px", display: "flex", alignItems: "center", gap: 12 }}>
+                    <span style={{ fontSize: 20 }}>🐙</span>
+                    <div>
+                      <div style={{ fontSize: 11, color: "#5a5875", fontFamily: "'DM Mono',monospace", letterSpacing: "0.1em", textTransform: "uppercase" }}>GitHub</div>
+                      <div style={{ fontWeight: 600, color: "#5dcaa5", fontSize: 14 }}>JeelRJ ↗</div>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          {/* FOOTER */}
+          <footer style={{ padding: "32px 24px", borderTop: "1px solid #1e1b2e", textAlign: "center" }}>
+            <div style={{ fontFamily: "'DM Mono',monospace", fontSize: 12, color: "#3d3a52" }}>
+              designed & built by <span style={{ color: "#534ab7" }}>Jeel Raninga</span> · {new Date().getFullYear()}
+            </div>
+          </footer>
+        </div>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<Portfolio />);
+  </script>
+</body>
+</html>
